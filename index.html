@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light">
+    <title>エラーログ一次診断</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <div>
+          <p class="eyebrow">完全オフライン・Windows / 社内PC向け</p>
+          <h1>エラーログ一次診断</h1>
+          <p class="lead">ログを貼り付けると、考えられる原因と次に確認することを整理します。</p>
+        </div>
+        <span class="offline-badge" aria-label="外部通信なし">外部通信なし</span>
+      </div>
+    </header>
+
+    <main class="page-shell">
+      <section class="notice" aria-labelledby="notice-title">
+        <div class="notice-icon" aria-hidden="true">!</div>
+        <div>
+          <h2 id="notice-title">貼り付ける前に確認してください</h2>
+          <p>入力内容は送信・保存されません。ただし、結果をコピーするとログ内のユーザー名、IPアドレス、ファイルパスなども含まれる場合があります。</p>
+        </div>
+      </section>
+
+      <section class="panel input-panel" aria-labelledby="input-title">
+        <div class="section-heading">
+          <div>
+            <p class="step-label">STEP 1</p>
+            <h2 id="input-title">状況とログを入力</h2>
+          </div>
+          <button id="sampleButton" class="button button-ghost" type="button">サンプルを入れる</button>
+        </div>
+
+        <label for="contextInput">何をしていたときのエラーですか？ <span>任意</span></label>
+        <input id="contextInput" type="text" maxlength="500" placeholder="例：共有フォルダを開こうとした、印刷ボタンを押した">
+
+        <div class="label-row">
+          <label for="logInput">エラーログ</label>
+          <span id="characterCount" aria-live="polite">0 / 200,000文字</span>
+        </div>
+        <textarea id="logInput" rows="14" spellcheck="false" placeholder="ここにイベントビューアー、エラーメッセージ、コマンドの結果などを貼り付けてください"></textarea>
+        <p id="inputError" class="field-error" role="alert" hidden></p>
+
+        <div class="button-row">
+          <button id="analyzeButton" class="button button-primary" type="button">ログを解析する</button>
+          <button id="clearButton" class="button button-secondary" type="button">入力と結果をクリア</button>
+        </div>
+      </section>
+
+      <section id="resultsSection" class="results-section" aria-labelledby="results-title" hidden>
+        <div class="section-heading result-heading">
+          <div>
+            <p class="step-label">STEP 2</p>
+            <h2 id="results-title">診断結果</h2>
+            <p id="resultSummary" class="result-summary" aria-live="polite"></p>
+          </div>
+          <div class="button-row compact no-print">
+            <button id="copyFullButton" class="button button-secondary" type="button">結果をコピー</button>
+            <button id="copyReportButton" class="button button-secondary" type="button">IT担当向け要約</button>
+            <button id="printButton" class="button button-ghost" type="button">印刷</button>
+          </div>
+        </div>
+        <p id="copyStatus" class="copy-status no-print" aria-live="polite"></p>
+        <div id="resultCards" class="result-cards"></div>
+        <div id="unknownResult" class="panel unknown-panel" hidden></div>
+      </section>
+
+      <section class="panel help-panel" aria-labelledby="help-title">
+        <h2 id="help-title">この診断でできること</h2>
+        <div class="help-grid">
+          <div><strong>原因候補を整理</strong><span>エラーコードや特徴語から上位3件を表示</span></div>
+          <div><strong>次の確認を案内</strong><span>一般社員でも確認しやすい順番で表示</span></div>
+          <div><strong>相談の目安を表示</strong><span>IT担当へ依頼すべき条件を明記</span></div>
+        </div>
+        <p class="disclaimer">この結果は一次切り分けです。機器の分解、レジストリ変更、管理者権限が必要な操作は行わず、社内ルールに従ってください。</p>
+      </section>
+    </main>
+
+    <footer>エラーログ一次診断 — 入力内容はこのブラウザ内だけで処理されます</footer>
+    <script src="script.js"></script>
+  </body>
+</html>
