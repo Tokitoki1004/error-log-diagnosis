@@ -2,6 +2,8 @@
 
 Windowsや社内PCで表示されたエラーログを貼り付けると、考えられる原因、確認手順、安全な対処案を表示する完全オフラインの静的アプリです。
 
+https://tokitoki1004.github.io/error-log-diagnosis/
+
 ## 使い方
 
 1. `index.html`をダブルクリックしてブラウザで開きます。
